@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "session_inspector": {
+      "command": "python3",
+      "args": ["-B", "mcp_server.py"],
+      "cwd": "./"
+    }
+  }
+}

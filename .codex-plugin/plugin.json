@@ -1,0 +1,10 @@
+{
+  "name": "session-inspector",
+  "version": "0.6.15",
+  "description": "Inspect context usage, model steps and tool activity for the current local chat.",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Session inspector",
+    "shortDescription": "Context usage and activity for the current chat"
+  }
+}

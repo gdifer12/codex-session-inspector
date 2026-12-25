@@ -1,0 +1,74 @@
+.activity-panel {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:7px}
+.activity-panel > * {min-width:0}
+.activity-head {container:activity-head / inline-size}
+.activity-toolbar,.activity-scope,.activity-counts {display:flex;align-items:center}
+.activity-toolbar {gap:6px}
+.activity-toolbar > :first-child {margin-right:auto;flex:none}
+.activity-toolbar select,.activity-toolbar .icon {height:28px;touch-action:manipulation}
+.activity-toolbar .icon {width:28px;flex:none;background:var(--surface);padding:0}
+@container activity-head (max-width:300px) {
+  .activity-toolbar {gap:4px}
+  .activity-toolbar h2 {font-size:14px}
+  .activity-toolbar select {font-size:11px;padding-left:6px}
+}
+@container activity-head (max-width:250px) {
+  .activity-toolbar h2 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .activity-toolbar h2 + .select-control {margin-right:auto}
+}
+.activity-io {border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:var(--inset)}
+.activity-scope {justify-content:space-between;gap:6px;color:var(--muted);font-size:10px}
+.activity-scope b {font-size:12px;color:var(--ink);font-weight:620}
+.activity-counts {margin:4px 0;gap:18px}
+.activity-counts div {display:flex;flex-direction:column-reverse;min-width:0}
+.activity-counts dt,.activity-io p,.activity-group-title p {font-size:10px;color:var(--muted)}
+.activity-counts dd {font-size:15px;line-height:1.15;font-weight:600;letter-spacing:-.03em}
+.activity-row-title {display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.activity-quantity {font-size:10px;color:var(--muted);white-space:nowrap;flex:none}
+.activity-row-meta {display:grid;grid-template-columns: minmax(0,1.2fr) minmax(0,2fr);align-items:baseline;gap:4px;margin-top:3px}
+.activity-row-io {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;white-space:nowrap;
+  color:var(--muted);font-size:11px;line-height:1.2;font-variant-numeric:tabular-nums}
+.activity-row-io strong {font-weight:550;color:var(--ink)}
+[data-activity-sort=total] .activity-row-meta {grid-template-columns:auto minmax(0,1fr)}
+[data-activity-sort=total] .activity-row-io {grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-activity-sort=input] .activity-row-io > :first-child strong,
+[data-activity-sort=output] .activity-row-io > :nth-child(2) strong,
+[data-activity-sort=total] .activity-row-io > :last-child strong {
+  color:color-mix(in srgb,var(--action-text) 65%,var(--ink));font-weight:650
+}
+@media(max-width:305px) {
+  [data-activity-sort=total] .activity-row-io {display:flex;justify-content:space-between;font-size:10px}
+}
+.activity-event .event-meta {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.activity-group-title {margin-top:5px}
+.activity-group-title h2 {max-width:100%;font-size:15px;overflow-wrap:anywhere;line-height:1.2}
+.activity-group-title p {margin-top:2px}
+@media(min-width:740px) {
+  .activity-io {display:grid;grid-template-columns:minmax(135px,auto) 1fr;column-gap:24px;padding:9px 13px}
+  .activity-scope {flex-direction:column;align-items:start;gap:0}
+  .activity-counts {margin:0;gap:35px}
+  .activity-io p {grid-column:1/-1;margin-top:4px}
+}
+.activity-panel {--row:50px}
+.activity-payload {border-top:1px solid var(--line);margin-top:5px;padding-top:4px}
+.activity-payload>b {font-size:11px;font-weight:600}
+.activity-payload>div {display:flex;flex-wrap:wrap;gap:2px 13px;font-size:11px}
+.activity-payload small {font-size:10px;color:var(--muted)}
+.activity-payload p {margin-top:2px}
+@media(min-width:740px) {
+  .activity-payload {grid-column:1/-1;display:flex;align-items:center;gap:12px}
+  .activity-payload p {margin:0}
+}
+.activity-panel #event-list {
+  overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable;
+  scrollbar-color:var(--strong-line) var(--surface);
+}
+.activity-panel #event-list:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+.activity-pagination {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px}
+.activity-pagination .page-info {text-align:center;line-height:1.2}
+.activity-page-size {display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
+.activity-page-size select {font:inherit;font-weight:550;padding-left:6px}
+@media(max-width:365px) {
+  .activity-pagination {gap:3px}
+  .activity-pagination .page-controls {gap:1px}
+  .activity-pagination .page-controls button {padding-inline:4px}
+}

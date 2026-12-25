@@ -1,0 +1,12 @@
+{
+  "name": "session-inspector-local",
+  "interface": { "displayName": "Session inspector (local)" },
+  "plugins": [
+    {
+      "name": "session-inspector",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE" },
+      "category": "Developer Tools"
+    }
+  ]
+}
